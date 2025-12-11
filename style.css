@@ -1,0 +1,307 @@
+body {
+    box-sizing: border-box;
+    margin: 0;
+}
+.container {
+    width: 100%;
+    max-width: 960px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(2, 40, 45, 0.12);
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 0;
+    min-height: 640px;
+    margin: auto auto;
+}
+.panel 
+{
+    padding: 18px;
+    background: linear-gradient(180deg,#f6fbff,#eaf8ff);
+    border-right: 1px solid rgba(3,45,53,0.04);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+}
+h1{
+    font-size: 28px;
+    font-weight: 700;
+    color: #022833;
+    margin-bottom: 8px;
+}
+.subtitle{
+    font-size: 13px;
+    color: #05566d;
+    line-height: 1.4;
+    opacity: 0.9;
+}
+.levels{
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+.level-btn{
+    flex: 1;
+    padding: 10px 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: #05566d;
+    background: #e1f2fb;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform .12s ease, box-shadow 0.12s ease;
+    text-align: center;
+}
+.level-btn:hover{
+    transform: translateY(-3px);
+    background: #d0ebf7;
+    box-shadow: 0 4px 12px rgba(4,124,144,0.08);
+}
+.level-btn.active{
+        background: linear-gradient(180deg,#e8fbff,#d0f7fb);
+        border-color: #05a1b7;
+}
+.hud{
+    flex: 1;
+    justify-content: space-between;
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+}
+.stat {
+    background: rgba(2,54,62,0.03);
+    border-radius: 10px;
+    padding: 12px;
+    width: 40%;
+    text-align: center;
+}
+.stat .value{
+    font-size: 22px;
+    font-weight: 700;
+    color: #022833;
+    margin-bottom: 4px;
+}
+.stat .label{
+    font-size: 13px;
+    color: #05566d;
+    opacity: 0.9;
+}
+.tip {
+    font-size: 13px;
+    color: #05566d;
+    opacity: 0.9;
+    text-align: center;
+}
+.controls{
+    padding: 18px;
+    display: flex;
+    margin-top: auto;
+    gap: 12px;
+    justify-content: space-between;
+}
+.btn {
+    flex: 1;
+    padding: 12px ;
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+    background: linear-gradient(180deg,#05a1b7,#028b9a);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(2,88,98,0.14);
+}
+.btn.secondary {
+    background: linear-gradient(180deg,#edf7ff,#e4f3ff);
+    color: #02424b;
+    box-shadow: none;
+    font-weight: 700;
+    border: 1px solid rgba(2,54,62,0.06);
+}
+.rules {
+    padding: 24px;
+    font-size: 14px;
+    margin-top: 14px;
+    color: #044a50;
+    line-height: 1.6;
+}
+.rules ul {
+    padding-left: 14px;
+    font-size: 12px;
+    margin-top: 8px;
+    line-height: 1.4;
+}
+.play-area-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    padding: 14px;
+    gap: 0px;
+}
+.play-area-wrap .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 12px;
+    width: 100%;
+}
+.game-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.label-pill {
+    background: rgba(2,54,62,0.06);
+    border-radius: 20px;
+    padding: 8px 12px;
+    font-size: 14px;
+    color: #033a3f;
+    font-weight: 600;
+}
+.txt {
+    font-size: 13px;
+    color: #02424b;
+}
+.conditions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.conditions .time {
+    font-size: 14px;
+    color: #02424b;
+}
+.conditions .score {
+    font-size: 14px;
+    color: #02424b;
+}
+#game-area {
+    position: relative;
+    flex: 1;
+    background: linear-gradient(180deg,rgba(160,232,255,025),rgba(255,255,255,0.03));
+    border: 2px dashed rgba(2,54,62,0.04);
+    border-radius: 12px;
+    overflow: hidden;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 11px;
+    width: 100%;
+    
+}
+.game-area .sea {
+    position: absolute;
+    
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: linear-gradient(180deg,rgba(4,133,157,0.08),rgba(4,133,157,0.05));
+    pointer-events: none;
+}
+
+.bubble {
+    position: absolute;
+    bottom: -60px;
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,0.6);
+    border-radius: 50%;
+    justify-content: center;
+    cursor: pointer;
+    pointer-events: auto;
+    display: flex;
+    z-index: 2;
+    align-items: center;
+    box-shadow: 0 6px 18px rgba(2,54,62,0.08),inset -6px -8px 18px rgba(255,255,255,0.25);
+    transform-origin: center;
+    transition: transform 0.12s ease;
+    will-change: transform,top;
+}
+.bubble:active {
+    transform: scale(0.92);
+}
+.bubble.pop {
+    animation: popAnim 0.50ms ease forwards;
+    pointer-events: none;
+    transform: scale(0.75) !important;
+    opacity: 0.85;
+    transition: transform 160ms ease-out, opacity 160ms ease-out;
+
+}
+.burst-particle {
+  position: absolute;
+  width: 20px;              /* base size; JS may vary size per particle */
+  height: 20px;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform, opacity;
+  /* opacity: 1; */
+             /* above bubbles */
+  transition: transform 600ms cubic-bezier(.15,.8,.25,1), opacity 600ms ease-out;
+  mix-blend-mode: screen;  /* nice blend effect, optional */
+}
+@keyframes popAnim {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    60% {
+        opacity: 0.9;
+        transform: scale(1.6);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.2);
+    }
+}
+.overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(2,30,34,0.36);
+    z-index: 60;
+    padding: 20px;
+}
+.card {
+    border-radius: 12px;
+    max-width: 520px;
+    box-shadow: 0 18px 46px rgba(2,54,62,0.12);
+    background: #ffffff;
+    text-align: center;
+    padding: 24px;
+    text-align: center;
+    width: 50%;
+    background: linear-gradient(180deg, rgba(160, 232, 255, 025), rgba(255, 255, 255, 0.03));
+}
+.result-score{
+    font-size: 48px;
+    font-weight: 700;
+    color: #016e78;
+    margin: 14px 0;
+}
+.small {
+    font-size: 14px;
+    color: #045a63;}
+
+/* @media (max-width: 768px) { */
+    /* .container {
+        grid-template-columns: 1fr;
+        min-height: 680px;
+        /* margin: 20px; */
+    /* } */
+    /* .panel {
+        order: 2;
+    } */
+    /* .play-area-wrap {
+        order: 1;
+    } */
+/* } */

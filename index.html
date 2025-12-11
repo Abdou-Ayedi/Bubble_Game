@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>🎈Bubble Pop Game🎈</title>
+</head>
+<body>
+    <div id="app">
+        <div class="container" id="container">
+            <div class="panel" id="left-panel">
+                <h1>the Bubble Pop Game</h1>
+                <div class="subtitle">Pop bubbles Before Time Runs Out-Click them To score Bo3jila</div>
+
+
+                <div class="level">
+                    <div class="levels">
+                        <div class="level-btn" data-level="easy" id="lvl-easy">Easy</div>
+                        <div class="level-btn" data-level="medium" id="lvl-medium">Medium</div>
+                        <div class="level-btn" data-level="hard" id="lvl-hard">Hard</div>
+                    </div>
+                </div>
+                <div class="hud">
+                    <div class="stat">
+                        <div class="value" id="display-score">0</div>
+                        <div class="label">Score</div>
+                    </div>
+                    <div class="stat">
+                        <div class="value" id="display-time">30</div>
+                        <div class="label">Seconds</div>
+                    </div>
+                     <div class="stat">
+                        <div class="value" id="display-combo">1x</div>
+                        <div class="label">Combo</div>
+                    </div>
+                </div>
+                <div class="tip">
+                    Tip: Larger bubbles are worth more points! - Aim for big colorful ones!
+                </div>
+                <div class="controls">
+                    <div class="btn" id="start-btn">Start Game</div>
+                    <div class="btn secondary" id="pause-btn">Pause</div>
+                </div>
+                <div class="rules">
+                    Game Rules :
+                    <ul>
+                        <li>Click on the bubbles to pop them and earn points.</li>
+                        <li>Larger bubbles yield higher points.</li>
+                        <li>You have a limited time to score as many points as possible.</li>
+                        <li>To stop the game press s .</li>
+                        <li>To pause the Game press p || to continue press p again.</li>
+                        <li>To restart the game press r.</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Right Panel : Game Area -->
+             <div class="play-area-wrap">
+                <div class="topbar">
+                    <div class="game-info">
+                        <div class="label-pill" id="active-level">Level: Easy</div>
+                        <div class="txt"> Bubbles appear randomly and float up</div>
+                    </div>
+                    <div class="conditions">
+                        <div class="time"> Time Left: <strong id="top-time">30s</strong></div>
+                        <div class="score"> Score: <strong id="top-score">0</strong></div>
+                    </div>
+                </div>
+                <div class="game-area" id="game-area" aria-label="Game area">
+                    <div class="sea"></div>
+                    
+                    <!-- bubbles will appear here -->
+
+                </div>
+             </div>
+        </div>
+    </div>
+
+    <!-- REsult overlay (hidden by default) -->
+    <div class="overlay" id="result-overlay" style="display: none;">
+        <div class="card">
+            <h2> Game Over</h2>
+            <div class="small" id="result-message"> Nice try! Here's your score</div>
+            <div class="result-score" id="final-score">0</div>
+            <div style="display: flex; gap: 12px; justify-content: center;margin-top: 18px;">
+                <div class="btn secondary" id="home-btn">Home</div>
+                <div class="btn" id="replay-btn">Play Again</div>
+            </div>
+            <div class="txt" style="margin-top: 10px;"> Thanks for playing! Try again </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+    <script src="main.js"></script>
+</body>
+</html>
